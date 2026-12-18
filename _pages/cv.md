@@ -9,8 +9,7 @@ redirect_from:
 
 {% include base_path %}
 
-<!-- To add a PDF CV: upload it as files/Shailesh_Varade_CV.pdf and remove the comment marks around the next line -->
-<!-- [Download full CV (PDF)](/files/Shailesh_Varade_CV.pdf) -->
+**[Download full CV (PDF)](/files/Shailesh_Varade_CV.pdf)**
 
 Education
 ======
