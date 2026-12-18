@@ -23,7 +23,6 @@ Academic and research positions
 ======
 * **Assistant Professor**, Department of Chemical Engineering, Dr. Vishwanath Karad MIT World Peace University, Pune (Feb 2026 – present)
   * Teaching Process Modelling and Simulation, Process Data Analytics, Piping Design and Engineering, and Chemical Engineering Thermodynamics (UG and PG); supervising B.Tech and M.Tech projects
-  * PI on a university seed grant on biosurfactant-stabilised foams and emulsions
   * Surface and interfacial tension testing services for local cosmetic and coatings companies
 * **Assistant Professor**, AISSMS College of Engineering, Pune (Aug 2024 – Feb 2026)
   * Designed UG and PG curricula under the National Education Policy; represented the institute at IFAT India 2024 and 2025
