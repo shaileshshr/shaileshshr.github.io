@@ -24,4 +24,4 @@ Research interests
 
 Prospective students
 ------
-I am always happy to hear from motivated **B.Tech, M.Tech and PhD students** who are interested in foams, emulsions, interfaces or simulation. Please [email me](mailto:shailesh.varade@mitwpu.edu.in) with a short note on your interests and your CV.
+I am always happy to hear from motivated **B.Tech, M.Tech and PhD students** who are interested in foams, emulsions, interfaces or simulation. Please email me at [shailesh.varade@mitwpu.edu.in](mailto:shailesh.varade@mitwpu.edu.in) or [shaileshvarade@gmail.com](mailto:shaileshvarade@gmail.com) with a short note on your interests and your CV.
