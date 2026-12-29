@@ -4,7 +4,7 @@
 <meta name="description" content="Nine interactive process control labs for the M.Tech Process Control and Automation course (CHE50070) at MIT-WPU: cascade, dead time, IMC, MPC, RGA, process identification and plant-wide control.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#eef1fb);--mut:light-dark(#4c5368,#a9b2cc);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d1ea,#2d3654);--blue:#1240e0;--c1:light-dark(#1240e0,#86a2ff);--c2:light-dark(#c8370a,#ff9468);--c3:light-dark(#0a7a6c,#4fd1bd);--c4:light-dark(#6a7188,#99a2bd)}
+:root{color-scheme:light dark;--bg:light-dark(#fdfefd,#101a1b);--ink:light-dark(#1c2b2d,#e8f0ef);--mut:light-dark(#4f6264,#a6b9b9);--zone:light-dark(#edf4f3,#182627);--line:light-dark(#cbdad8,#30474a);--band:#2f6b70;--c1:light-dark(#1f6d75,#7fc8cc);--c2:light-dark(#b2502b,#f0a07c);--c3:light-dark(#73549a,#c3a6e6);--c4:light-dark(#8f7650,#cdb68c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -17,8 +17,8 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:va
 </style></head><body>
 
 <style>
-.top{background:var(--blue);color:#fff;padding:20px max(4vw,16px)}.top .in{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:end;justify-content:space-between}
-.top h1{font-size:clamp(32px,4.4vw,46px)}.top p{color:#e3e9ff}.top nav{display:flex;flex-wrap:wrap;gap:4px 20px}.top nav a{color:#fff;padding:10px 0}
+.top{background:var(--band);color:#fff;padding:20px max(4vw,16px)}.top .in{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,4.4vw,46px)}.top p{color:#e2efee}.top nav{display:flex;flex-wrap:wrap;gap:4px 20px}.top nav a{color:#fff;padding:10px 0}
 </style>
 <header class="top"><div class="in"><div><h1>APC control studio</h1><p>Process Control and Automation, CHE50070. First Year M.Tech Chemical Engineering, MIT-WPU, 2026–27.</p></div>
 <nav><a href="#labs">Labs</a><a href="#project">Project</a><a href="#ideas">Project ideas</a><a href="#gallery">Student gallery</a></nav></div></header>
@@ -26,7 +26,7 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:va
 <style>
 #labs{padding-top:20px}.pick{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
 .pick button{border:0;border-radius:0;text-align:left;font-size:14px;line-height:1.25;padding:9px 10px;display:flex;flex-direction:column;gap:3px;justify-content:space-between}.pick small{font-size:13px;color:var(--mut)}
-.pick [aria-pressed=true]{background:var(--blue);color:#fff}.pick [aria-pressed=true] small{color:#dfe6ff}
+.pick [aria-pressed=true]{background:var(--band);color:#fff}.pick [aria-pressed=true] small{color:#dcebea}
 .lab{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:20px 28px}.lh{grid-column:1/-1;display:grid;gap:8px}
 .ctl{background:var(--zone);padding:16px;display:grid;gap:12px;align-content:start}.ctl label{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:15px}.ctl output{font-weight:600;font-variant-numeric:tabular-nums}
 .ctl input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--c1)}.ctl select{grid-column:1/-1;min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--bg);padding:6px;border-radius:4px;width:100%}
@@ -44,7 +44,7 @@ textarea{width:100%;min-height:92px;border:1px solid var(--line);background:var(
 <main><section class="band" id="labs"><div class="in"><div class="pick" id="pick" role="group" aria-label="Choose a lab"></div><div class="lab" id="lab" aria-live="off"></div></div></section>
 
 <style>
-#project{background:var(--blue);color:#fff}#project p{color:#e3e9ff}#project a{color:#fff}.stages{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #7f9bff}.stages li{display:grid;grid-template-columns:90px minmax(170px,240px) 1fr;gap:4px 24px;padding:14px 0;border-bottom:1px solid #7f9bff}.stages b{font:600 20px/1.2 "Space Grotesk",Inter,sans-serif}.stages span{color:#dfe6ff}
+#project{background:var(--band);color:#fff}#project p{color:#e2efee}#project a{color:#fff}.stages{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #7fa9ac}.stages li{display:grid;grid-template-columns:90px minmax(170px,240px) 1fr;gap:4px 24px;padding:14px 0;border-bottom:1px solid #7fa9ac}.stages b{font:600 20px/1.2 "Space Grotesk",Inter,sans-serif}.stages span{color:#dcebea}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px;margin-top:28px}.rules h3{margin-bottom:6px}
 @media(max-width:700px){.stages li{grid-template-columns:78px 1fr}.stages p{grid-column:1/-1}}
 </style>
