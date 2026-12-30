@@ -12,8 +12,8 @@ const col = x => { x = Math.max(0,Math.min(1,x)); let i = 1; while (i < 3 && ram
 const dset = (m,o={}) => ({m,P:M[m].Ps.includes(1.013)?1.013:M[m].Ps[M[m].Ps.length-1],z:M[m].z,xD:M[m].xD,xB:M[m].xB,q:1,rr:1.3,mode:'design',R:0,fix:null,sel:3,...o});
 const st = {tab:'distillation', d:dset('bt'),
   a:{unit:'abs',sol:'acetone',yin:.03,L:200,T:298.15,Pa:1.013,N:5,pair:'aw',S:8,xin:.03,Ps:1.013,Ns:4,sel:1},
-  e:{xf:.3,K:1.5,S:700,N:3,mode:'counter',sel:1}, f:{m:'bh',P:1.013,z:.45,psi:.4}, view:'2d', zoom:'all'};
-const TABS = [['distillation','Distillation'],['absorption','Absorption and stripping'],['extraction','Extraction'],['flash','Flash'],['compare','Compare']];
+  e:{xf:.3,K:1.5,S:700,N:3,mode:'counter',sel:1}, f:{m:'bh',P:1.013,z:.45,psi:.4}, x:{}, view:'2d', zoom:'all'};
+let TABS = [['distillation','Distillation'],['compare','Compare columns'],['flash','Flash'],['absorption','Absorption and stripping'],['extraction','Liquid–liquid extraction']], LAB = null;
 let pins = []; try { pins = JSON.parse(localStorage.getItem('sep-lab-pins')||'null')||[]; } catch (e) {}
 if (!pins.length) pins = [dset('bt'),dset('pp')];
 const savePins = () => { try { localStorage.setItem('sep-lab-pins',JSON.stringify(pins)); } catch (e) {} };
@@ -22,10 +22,10 @@ const solve = d => d.mode==='rate'&&d.fix ? S.rate(dIn(d),d.fix) : S.design(dIn(
 
 /* ---------- link that restores a setup ---------- */
 const KEYS = {distillation:['d',['m','P','z','xD','xB','q','rr']],absorption:['a',['unit','sol','yin','L','T','Pa','N','pair','S','xin','Ps','Ns']],extraction:['e',['xf','K','S','N','mode']],flash:['f',['m','P','z','psi']]};
-const link = () => { const k = KEYS[st.tab]; return location.href.split('#')[0]+'#'+st.tab+(k?'?'+k[1].map(p=>p+'='+st[k[0]][p]).join('&'):''); };
+const link = () => { if (LAB.views[st.tab]) return location.href.split('#')[0]+'#'+st.tab+'?'+LAB.save(st.tab); const k = KEYS[st.tab]; return location.href.split('#')[0]+'#'+st.tab+(k?'?'+k[1].map(p=>p+'='+st[k[0]][p]).join('&'):''); };
 const LIM = {z:[.01,.99],xD:[.02,.999],xB:[.001,.98],q:[-.3,1.5],rr:[1.01,4],yin:[.005,.08],L:[20,400],T:[278,323],N:[1,12],S:[1,3000],xin:[.005,.06],Ns:[1,10],xf:[.05,.5],K:[.2,5],psi:[.01,.99]};
 function readHash() {
-  const [t,q] = location.hash.slice(1).split('?'); if (!TABS.some(x=>x[0]===t)) return; st.tab = t; const k = KEYS[t]; if (!q||!k) return;
+  const [t,q] = location.hash.slice(1).split('?'); if (!TABS.some(x=>x[0]===t)) return; st.tab = t; if (q&&LAB.views[t]) { st.x[t] = LAB.parse(t,new URLSearchParams(q)); return; } const k = KEYS[t]; if (!q||!k) return;
   const p = new URLSearchParams(q), o = {}; for (const n of k[1]) { const v = p.get(n); if (v===null) continue;
     if (n==='m') { if (Object.hasOwn(M,v)&&!M[v].hidden) o.m = v; } else if (n==='pair') { if (['aw','ew','mw'].includes(v)) o.pair = v; } else if (n==='sol') { if (['acetone','ethanol'].includes(v)) o.sol = v; }
     else if (n==='unit') o.unit = v==='str'?'str':'abs'; else if (n==='mode') o.mode = v==='cross'?'cross':'counter';
@@ -183,7 +183,7 @@ function profile(r,d,w) {
 /* ---------- absorption and stripping ---------- */
 function absorption(el) {
   const a = st.a, abs = a.unit==='abs', solN = abs?C[a.sol].n:C[M[a.pair].a].n;
-  el.innerHTML = `<div class="chips" role="group" aria-label="Unit"><button data-u="abs" aria-pressed="${abs}">Absorber: water washes a vapour out of gas</button><button data-u="str" aria-pressed="${!abs}">Stripper: steam drives it back out</button></div>
+  el.innerHTML = `<div class="chips" role="group" aria-label="Unit"><button data-u="abs" aria-pressed="${abs}">Absorber: water washes a vapour out of gas</button><button data-u="str" aria-pressed="${!abs}">Stripper (desorption): steam drives it back out</button></div>
   <p class="note">${abs?'100 kmol/h of gas enters at the bottom and clean water enters at the top. The tower is treated as isothermal.':'100 kmol/h of boiling liquid enters at the top and open steam enters at the bottom.'}</p>
   <div class="bench"><div class="ctl">${abs?seg('sol','Solute',[['acetone','Acetone'],['ethanol','Ethanol']],a.sol)+rng('L','Water flow, kmol/h',20,400,5,a.L,v=>v)+rng('N','Equilibrium stages',1,12,1,a.N,v=>v)+rng('T','Temperature',278.15,323.15,1,a.T,v=>oC(+v,0))+seg('Pa','Pressure, bar',[1.013,2,3,5].map(p=>[String(p),p]),String(a.Pa))+rng('yin','Solute in the gas',.005,.08,.005,a.yin,v=>pc(+v)):
     seg('pair','Solute',[['aw','Acetone'],['ew','Ethanol'],['mw','Methanol']],a.pair)+rng('S','Steam flow, kmol/h',1,40,.5,a.S,v=>fx(+v,1))+rng('Ns','Equilibrium stages',1,10,1,a.Ns,v=>v)+seg('Ps','Pressure, bar',[1.013,2,3].map(p=>[String(p),p]),String(a.Ps))+rng('xin','Solute in the feed',.005,.06,.005,a.xin,v=>pc(+v))}</div>
@@ -345,7 +345,13 @@ function method() {
   <div><h3>Size</h3><p>Diameter comes from the Fair flooding chart at 80% of flooding with 0.6 m tray spacing. Real trays are equilibrium stages divided by an overall efficiency. Height adds 4 m for the top and the sump.</p></div>
   <div><h3>Absorber and stripper</h3><p>The absorber uses y = mx, scaled with vapour pressure from two textbook lines: acetone, m = 2.53 at 300 K and 1 atm (Geankoplis), and ethanol, m = 0.57 at 30 °C and 110 kPa (Seader). Real absorbers warm up, which lowers recovery. The stripper uses the full NRTL curve.</p></div>
   <div><h3>Extraction</h3><p>Water and solvent are treated as completely immiscible, and K as constant. Real systems need a ternary diagram once the solute makes the two phases dissolve in each other.</p></div>
-  <div><h3>Cost</h3><p>Equipment cost uses the Luyben column and exchanger correlations. The prices below are teaching assumptions, not quotations. Use them to compare designs, never as an estimate for a real plant.</p></div></div>
+  <div><h3>Diffusion</h3><p>Diffusivity in air comes from the Fuller equation. The tube uses the exact stagnant-film result, and the slab uses the series solution of Fick's second law. Air movement inside the tube is ignored.</p></div>
+  <div><h3>Drying</h3><p>Heat transfer to the tray uses h = 14.3 G<sup>0.8</sup> for air flowing along the surface. The falling rate is taken as a straight line down to the equilibrium moisture. Real solids need a measured drying curve.</p></div>
+  <div><h3>Leaching</h3><p>All the oil dissolves, the solid is inert, and it holds the same weight of solution in every stage. If solids drain differently as the oil changes, use a Ponchon-type diagram instead.</p></div>
+  <div><h3>Crystallisation</h3><p>Solubilities are handbook values every 10 °C, with straight lines between. Yield is a salt and water balance, including water of crystallisation. Size uses the ideal mixed-suspension model with constant growth.</p></div>
+  <div><h3>Membranes</h3><p>Both units are treated as fully mixed. Reverse osmosis uses the solution–diffusion model, 0.79 bar of osmotic pressure per g/L of salt, and film theory at the wall. Gas permeabilities are typical polysulfone values.</p></div>
+  <div><h3>Adsorption and desorption</h3><p>Plug flow, a Langmuir isotherm and a linear driving force, solved over 90 slices of a bed with 450 kg/m³ bulk density. Desorption lowers only the affinity.</p></div>
+  <div><h3>Distillation cost</h3><p>Equipment cost uses the Luyben column and exchanger correlations. The prices below are teaching assumptions, not quotations. Use them to compare designs, never as an estimate for a real plant.</p></div></div>
   <h3>Change the cost assumptions</h3><div class="cost">${[['steam','Low-pressure steam, ₹ per tonne',100,20000],['cw','Cooling water, ₹ per GJ',1,1000],['fx','Rupees per US dollar',40,200],['esc','Cost index multiplier on the base correlation',.5,4],['eff','Overall tray efficiency, fraction',.3,1],['years','Payback period, years',1,15]].map(([k,t,a,b])=>`<label>${t}<input type="number" data-c="${k}" value="${COST[k]}" min="${a}" max="${b}" step="any"></label>`).join('')}</div>
   <h3 style="margin-top:22px">How close is it to a rigorous simulator?</h3><p style="margin:6px 0 10px">The second number in each pair is the Aspen Plus V15 result shown on Angel Mora's page for the same split at 1.01 bar. The differences come from constant molar overflow, different NRTL parameters and different sizing rules. A process simulator should be your tool for real design work.</p>
   <div class="tw"><table><thead><tr><th>This page / Aspen Plus</th><th>Stages</th><th>Reboiler, kW</th><th>Condenser, kW</th><th>Diameter, m</th></tr></thead><tbody>${ck}</tbody></table></div>`;
@@ -354,6 +360,7 @@ function method() {
 
 /* ---------- routing ---------- */
 let redraw = null; const VIEW = {distillation,absorption,extraction,flash:flashTab,compare};
+LAB = window.LAB_TABS({st,$,$$,fx,pc,oC,th,low,T,Ln,path,pipe,axes,svg,clip,col,wid,rng,seg,plain,res,ask,key,copy,render:()=>render()}); Object.assign(VIEW,LAB.views); TABS = [...TABS,...LAB.tabs];
 function render() { drop3d(); $('#tabs').innerHTML = TABS.map(([k,t])=>`<a href="#${k}" ${k===st.tab?'aria-current="page"':''}>${t}</a>`).join(''); const m = $('#main'), n = m.cloneNode(false); m.replaceWith(n); redraw = VIEW[st.tab](n); }
 addEventListener('hashchange',()=>{readHash();render();}); let rz, lw = innerWidth; addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(()=>redraw&&redraw(),120);});
 readHash(); render(); method(); document.fonts&&document.fonts.ready.then(()=>redraw&&redraw());

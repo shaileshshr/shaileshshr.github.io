@@ -206,5 +206,5 @@ function flash(s) {
   const D = Math.max(0.5,Math.sqrt(4*Vm/(Math.PI*0.07*Math.sqrt((rl-rv)/rv))));
   return {x,y,T,Tb,V:Vk,L:s.F-Vk,Q,D,H:Math.max(1.8,3*D),rec:Vk*y/(s.F*s.z),v,alpha:y*(1-x)/(x*(1-y))};
 }
-root.SEP = {C,M,COST,psat,tsat,gamma,bubble,vle,design,rate,sweep,minReflux,absorber,stripper,extract,flash,lines,mixHv};
+root.SEP = {rhoL,C,M,COST,psat,tsat,gamma,bubble,vle,design,rate,sweep,minReflux,absorber,stripper,extract,flash,lines,mixHv};
 })(typeof window === 'undefined' ? module.exports : window);
