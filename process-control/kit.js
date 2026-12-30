@@ -40,7 +40,7 @@ const box = (x,y,w,h,s,sub='') => R(x,y,w,h,'var(--bg)','rx="6" stroke="var(--in
 const stir = (x,y,h,ph) => L(x,y,x,y+h)+`<ellipse cx="${x}" cy="${y+h}" rx="${f1(18*Math.abs(Math.cos(ph*6))+4)}" ry="5" fill="var(--ink)"/>`;
 /* stirred heater used through the control lessons */
 function heater(o) { const T0 = o.T, u = o.u, on = o.ctl!==false; let s = pipe([[6,70],[104,70],[104,96]],o.fin??.5,o.ph,heat(o.Tin??20))+T(6,52,o.inl||'Cold water in','s')+tank(104,104,150,140,.8,heat(T0),o.ph,1.5)+stir(150,84,110,o.ph)+pipe([[254,222],[336,222]],o.fin??.5,o.ph,heat(T0))+T(262,248,'Warm water out','s');
-  s += pipe([[6,284],[86,284],[86,232],[104,232]],u/100*.9,o.ph,'#cf7a55',false)+`<path d="M108 232H232M232 232q12 0 0 -12H126" fill="none" stroke="${mix([150,150,150],[214,92,50],u/100)}" stroke-width="7" stroke-linecap="round"/>`+valve(46,284,u)+T(4,246,'Steam','s');
+  s += pipe([[6,284],[86,284],[86,232],[104,232]],u/100*.9,o.ph,'#cf7a55',false)+`<path d="M108 232H232M232 232q12 0 0 -12H126" fill="none" stroke="${mix([150,150,150],[214,92,50],u/100)}" stroke-width="7" stroke-linecap="round"/>`+valve(46,284,u)+T(4,226,'Steam','s');
   s += therm(214,120,72,(T0-10)/90)+T(300,100,fx(T0,1)+' °C','b')+(o.sp!=null?T(300,120,'Target '+fx(o.sp,0)+' °C','s'):'');
   if (o.loop) s += wire([[214,112],[214,30],[330,30]],on)+wire([[370,30],[440,30],[440,292],[70,292]],on)+bubble(350,30,o.loop)+(on?'':T(350,68,'switched off','s','middle')); return s; }
 return {f1,fx,cl,T,L,path,R,dot,fr,plot,board,pipe,valve,tank,therm,bubble,wire,box,stir,heater,heat,tint,mix,nice};
